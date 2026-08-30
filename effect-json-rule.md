@@ -16,7 +16,34 @@
 
 * readmapsideType 检查场上拥有特定sidetype的卡牌数量，传参格式为"sidetype;乘法数(在加法之后，取整之前和该数相乘);类型(int向下取整，inth向上取整，floot保留浮点数);是否计入自身(数字，0不计入，1计入)"
 
+* checkmp
+检查卡牌MP消耗，返回布尔值。
 
+参数1:数字，和这个数字检查。
+
+参数2:类型，use为实际MP消耗，base为基础MP消耗。
+
+参数3:符号，> = <，进行数学运算。
+
+示例调用:
+
+    "rule_js":"checkmp",
+
+    "input":"0;use;=",
+
+* checksidetype
+
+检查触发效果的卡牌是否有特定sidetype，返回布尔值。
+
+参数1:sidetype名称。
+
+参数2:in为包含，out为不包含。
+
+示例调用:
+
+    "rule_js":"checksidetype",
+
+    "input":"typeNormal;in",
 
 # 卡牌和标记的子json格式:
 部分是卡牌或标记专用，有标识。
@@ -30,6 +57,9 @@
 ##效果
 
 * 【必填，对于需要被动触发的效果】 rule:用于被动触发的效果，用;分割，匹配tag，当rule存在和tag相同的字段时效果被触发。
+
+* rule_js:如果rule匹配，调用js进行高级检查，被调用的js必须返回布尔值。
+* input:配合rule_js使用，传入值。
 
 * siderule:哪方的效果会触发这个效果，self为自身，other为对方，all或不填为任意一方都会。
 
